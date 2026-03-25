@@ -1,0 +1,17 @@
+import "dotenv/config"; 
+import bodyParser from "body-parser";
+import cookieParser from "cookie-parser";
+import express from "express";
+import { prisma, connectdb } from "./config/db.js";
+import user_router from "./Routes/user.routes.js";
+import watchlistMovie_router from "./Routes/watchlistMovie.js";
+const app = express();
+app.use(express.json());
+app.use(cookieParser());
+app.use(bodyParser.json());
+app.use(express.urlencoded({ extended: true }));
+const PORT = process.env.PORT || 4000;
+ connectdb();
+app.use("/api/v1/user", user_router);
+app.use("/api/v1/watchlistMovie", watchlistMovie_router);
+app.listen(PORT, () => console.log("Server running on port ", PORT));
