@@ -14,4 +14,4 @@ const PORT = process.env.PORT || 4000;
  connectdb();
 app.use("/api/v1/user", user_router);
 app.use("/api/v1/watchlistMovie", watchlistMovie_router);
-app.listen(PORT, () => console.log("Server running on port ", PORT));
+app.listen(PORT, () => console.log(`Server running on port ${PORT} `, PORT));
